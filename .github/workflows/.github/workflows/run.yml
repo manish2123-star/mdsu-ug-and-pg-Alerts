@@ -1,0 +1,21 @@
+name: MDSU Bot Runner
+on:
+  schedule:
+    - cron: '*/20 * * * *' # यह हर 20 मिनट में बोट को अपने आप बैकग्राउंड में चलाएगा
+jobs:
+  run-script:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - name: Install Dependencies
+        run: pip install requests beautifulsoup4
+      - name: Execute Bot
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          UG_CHANNEL: ${{ secrets.UG_CHANNEL }}
+          PG_CHANNEL: ${{ secrets.PG_CHANNEL }}
+        run: python main.py
